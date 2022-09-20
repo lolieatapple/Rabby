@@ -1040,6 +1040,29 @@ class OpenApiService {
     );
     return data;
   };
+
+  postGasStationOrder = async (params: {
+    userAddr: string;
+    fromChainId: string;
+    fromTxId: string;
+    toChainId: string;
+    toTokenAmount: string;
+    fromTokenId: string;
+    fromTokenAmount: string;
+  }) => {
+    const { data } = await this.request.post('/v1/wallet/gas_station_order', {
+      order: {
+        user_addr: params.userAddr,
+        from_chain_id: params.fromChainId,
+        from_tx_id: params.fromTxId,
+        from_token_id: params.fromTokenId,
+        from_token_amount: params.fromTokenAmount,
+        to_chain_id: params.toChainId,
+        to_token_amount: params.toTokenAmount,
+      },
+    });
+    return data;
+  };
 }
 
 export default new OpenApiService();
